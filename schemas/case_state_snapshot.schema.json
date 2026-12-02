@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ImmutableCaseStateSnapshot",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "step_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state_id": {
+      "type": "string"
+    },
+    "parent_state_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_version_hash": {
+      "type": "string"
+    },
+    "trigger_event": {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "type": "string"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "event_payload_hash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_type",
+        "source_system",
+        "event_payload_hash"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "actor_type": {
+          "type": "string",
+          "enum": [
+            "SYSTEM",
+            "AI_AGENT",
+            "HUMAN_USER"
+          ]
+        },
+        "actor_id": {
+          "type": "string"
+        },
+        "role_queue": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_type",
+        "actor_id",
+        "role_queue"
+      ]
+    },
+    "state_payload": {
+      "type": "object",
+      "properties": {
+        "owner_queue": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "sla_due_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "owner_queue",
+        "status",
+        "sla_due_at"
+      ]
+    },
+    "approval_gate": {
+      "type": "object",
+      "properties": {
+        "gate_required": {
+          "type": "boolean"
+        },
+        "gate_type": {
+          "type": "string"
+        },
+        "approval_status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED",
+            "BYPASSED"
+          ]
+        },
+        "approved_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "gate_required",
+        "approval_status"
+      ]
+    }
+  },
+  "required": [
+    "case_id",
+    "step_sequence",
+    "state_id",
+    "parent_state_id",
+    "timestamp_utc",
+    "trigger_event",
+    "actor",
+    "state_payload",
+    "approval_gate"
+  ]
+}
