@@ -1,0 +1,8 @@
+# MCP server framework (supports FastMCP)
+mcp>=2.0.0
+
+# JSON Schema validation for state snapshots and events
+jsonschema>=4.20.0
+
+# Test runner
+pytest>=8.0.0
