@@ -1,0 +1,193 @@
+{
+  "DEMAT-DEMO-01": [
+    {
+      "case_id": "DEMAT-DEMO-01",
+      "step_sequence": 1,
+      "state_id": "SNAP-DEMAT-DEMO-01-v1",
+      "parent_state_id": null,
+      "timestamp_utc": "2026-12-02T20:03:19.439793+00:00",
+      "policy_version_hash": "sha256-sebi-rbi-policy-2026-v1",
+      "trigger_event": {
+        "event_type": "DEMAT_VISIBILITY_ISSUE_LOGGED",
+        "source_system": "PERSONAL_COORDINATION_AGENT",
+        "event_payload_hash": "13bfd73bed144627d4403815b04e4a8e2cabdca844f6b8333acfbb2fa9c6e03e"
+      },
+      "actor": {
+        "actor_type": "HUMAN_USER",
+        "actor_id": "CUST-SELF-01",
+        "role_queue": "CUSTOMER_SELF_SERVICE"
+      },
+      "state_payload": {
+        "owner_queue": "INSTITUTION_DP_OPERATIONS",
+        "status": "OPEN",
+        "sla_due_at": "2026-12-23T20:03:19.439793+00:00",
+        "evidence_hashes": [
+          "intake:13bfd73bed144627"
+        ],
+        "case_context": {
+          "demat_account_masked": "IN300XXX-XXXX4821",
+          "institution": "Sample Depository Bank",
+          "issue_summary": "Demat account stopped appearing in the portal."
+        }
+      },
+      "approval_gate": {
+        "gate_required": false,
+        "gate_type": "NONE",
+        "approval_status": "BYPASSED",
+        "approved_by": null
+      }
+    },
+    {
+      "case_id": "DEMAT-DEMO-01",
+      "step_sequence": 2,
+      "state_id": "SNAP-DEMAT-DEMO-01-v2",
+      "parent_state_id": "SNAP-DEMAT-DEMO-01-v1",
+      "timestamp_utc": "2026-12-02T20:04:21.167763+00:00",
+      "policy_version_hash": "sha256-sebi-rbi-policy-2026-v1",
+      "trigger_event": {
+        "event_type": "KRA_KYC_STATUS_VERIFIED",
+        "source_system": "CVL_KRA",
+        "event_payload_hash": "a273899a4e80d163dd062ff1c397ab217320b6cbb7df7e2477f85ff3f07a4c2c"
+      },
+      "actor": {
+        "actor_type": "AI_AGENT",
+        "actor_id": "PERSONAL-KYC-VERIFIER-01",
+        "role_queue": "CUSTOMER_COORDINATION_PLANE"
+      },
+      "state_payload": {
+        "owner_queue": "INSTITUTION_DP_OPERATIONS",
+        "status": "KYC_VERIFIED_ON_KRA",
+        "sla_due_at": "2026-12-23T20:04:21.167763+00:00",
+        "evidence_hashes": [
+          "intake:13bfd73bed144627",
+          "kra-verified:cf3e633594ec6bc1"
+        ],
+        "case_context": {
+          "demat_account_masked": "IN300XXX-XXXX4821",
+          "institution": "Sample Depository Bank",
+          "issue_summary": "Demat account stopped appearing in the portal."
+        }
+      },
+      "approval_gate": {
+        "gate_required": false,
+        "gate_type": "NONE",
+        "approval_status": "BYPASSED",
+        "approved_by": null
+      }
+    },
+    {
+      "case_id": "DEMAT-DEMO-01",
+      "step_sequence": 3,
+      "state_id": "SNAP-DEMAT-DEMO-01-v3",
+      "parent_state_id": "SNAP-DEMAT-DEMO-01-v2",
+      "timestamp_utc": "2026-12-02T20:04:56.489640+00:00",
+      "policy_version_hash": "sha256-sebi-rbi-policy-2026-v1",
+      "trigger_event": {
+        "event_type": "FALSE_CUSTOMER_HOLD_REJECTED",
+        "source_system": "SLA_WATCHDOG",
+        "event_payload_hash": "2d2dad6417b25ecfebe477c1b949a35812d5bcfb1a52004c1f9a520b9857d46e"
+      },
+      "actor": {
+        "actor_type": "AI_AGENT",
+        "actor_id": "SLA-WATCHDOG-01",
+        "role_queue": "GOVERNANCE_SLA_ENGINE"
+      },
+      "state_payload": {
+        "owner_queue": "INSTITUTION_DP_OPERATIONS",
+        "status": "SLA_ACTIVE_HOLD_REJECTED",
+        "sla_due_at": "2026-12-03T00:04:56.489640+00:00",
+        "evidence_hashes": [
+          "intake:13bfd73bed144627",
+          "kra-verified:cf3e633594ec6bc1"
+        ],
+        "case_context": {
+          "demat_account_masked": "IN300XXX-XXXX4821",
+          "institution": "Sample Depository Bank",
+          "issue_summary": "Demat account stopped appearing in the portal."
+        }
+      },
+      "approval_gate": {
+        "gate_required": false,
+        "gate_type": "NONE",
+        "approval_status": "BYPASSED",
+        "approved_by": null
+      }
+    },
+    {
+      "case_id": "DEMAT-DEMO-01",
+      "step_sequence": 4,
+      "state_id": "SNAP-DEMAT-DEMO-01-v4",
+      "parent_state_id": "SNAP-DEMAT-DEMO-01-v3",
+      "timestamp_utc": "2026-12-02T20:06:02.447996+00:00",
+      "policy_version_hash": "sha256-sebi-rbi-policy-2026-v1",
+      "trigger_event": {
+        "event_type": "REGULATORY_SLA_BREACHED",
+        "source_system": "SLA_WATCHDOG",
+        "event_payload_hash": "2e8c8b65333156492a951d45742312f077d3e42f63cadb30324099ba3b65d579"
+      },
+      "actor": {
+        "actor_type": "AI_AGENT",
+        "actor_id": "SLA-WATCHDOG-01",
+        "role_queue": "GOVERNANCE_SLA_ENGINE"
+      },
+      "state_payload": {
+        "owner_queue": "REGULATORY_ESCALATION_REVIEW",
+        "status": "SLA_BREACHED_SEBI_SCORES_2_0",
+        "sla_due_at": "2026-12-02T21:06:02.447996+00:00",
+        "evidence_hashes": [
+          "intake:13bfd73bed144627",
+          "kra-verified:cf3e633594ec6bc1"
+        ],
+        "case_context": {
+          "demat_account_masked": "IN300XXX-XXXX4821",
+          "institution": "Sample Depository Bank",
+          "issue_summary": "Demat account stopped appearing in the portal."
+        }
+      },
+      "approval_gate": {
+        "gate_required": true,
+        "gate_type": "HUMAN_LEDGER_SIGNOFF",
+        "approval_status": "PENDING",
+        "approved_by": null
+      }
+    },
+    {
+      "case_id": "DEMAT-DEMO-01",
+      "step_sequence": 5,
+      "state_id": "SNAP-DEMAT-DEMO-01-v5",
+      "parent_state_id": "SNAP-DEMAT-DEMO-01-v4",
+      "timestamp_utc": "2026-12-02T20:49:18.165572+00:00",
+      "policy_version_hash": "sha256-sebi-rbi-policy-2026-v1",
+      "trigger_event": {
+        "event_type": "HUMAN_GATE_DECISION",
+        "source_system": "CUSTOMER_APPROVAL_CONSOLE",
+        "event_payload_hash": "f934c55587877a9dee16cca040f41588480dc55cc41e7fce50f4cdc12e51886b"
+      },
+      "actor": {
+        "actor_type": "HUMAN_USER",
+        "actor_id": "Rajubhai",
+        "role_queue": "ACCOUNT_HOLDER_SIGNATORY"
+      },
+      "state_payload": {
+        "owner_queue": "REGULATORY_FILING_DISPATCH",
+        "status": "ESCALATION_AUTHORIZED_FOR_FILING",
+        "sla_due_at": "2026-12-02T21:49:18.165572+00:00",
+        "evidence_hashes": [
+          "intake:13bfd73bed144627",
+          "kra-verified:cf3e633594ec6bc1"
+        ],
+        "case_context": {
+          "demat_account_masked": "IN300XXX-XXXX4821",
+          "institution": "Sample Depository Bank",
+          "issue_summary": "Demat account stopped appearing in the portal."
+        }
+      },
+      "approval_gate": {
+        "gate_required": true,
+        "gate_type": "HUMAN_LEDGER_SIGNOFF",
+        "approval_status": "APPROVED",
+        "approved_by": "Rajubhai"
+      }
+    }
+  ]
+}
